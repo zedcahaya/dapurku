@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2a5b">
+<title>Permintaan Barang Dapur</title>
+<style>
+:root{--bg:#eef2f8;--card:#fff;--tx:#0f1f3d;--mut:#5a6b88;--bd:#d6deec;--ac:#0b2a5b;--ac2:#1d4ea3;--act:#fff;--ok:#1f8a5b;--hi:#e8eef9;--sh:0 1px 3px rgba(11,42,91,.12)}
+*{box-sizing:border-box}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(238,242,248,.90),rgba(238,242,248,.90)),url(latar.jpg) center/cover,#eef2f8}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:90px}
+.hd{background:linear-gradient(135deg,rgba(11,42,91,.88),rgba(29,78,163,.78)),url(header.jpg) center/cover,#0b2a5b;color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 16px;border-bottom:3px solid #8fb4ee}
+.hd .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.hd img{height:46px;width:auto;background:#fff;border-radius:10px;padding:4px}
+.hd .a{font-size:19px;font-weight:700;line-height:1.2}
+.hd .hs{font-size:13px;color:#cfdcf5;margin-top:2px}
+.w{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px;color:var(--ac)}
+.s{color:var(--mut);font-size:14px;margin:0 0 14px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:var(--sh)}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px;font-weight:600}
+input,textarea{width:100%;font:inherit;color:var(--tx);background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px}
+input:focus,textarea:focus{outline:2px solid var(--ac2);border-color:var(--ac2)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.t{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:0;overflow:hidden;text-align:left;color:var(--tx);font:inherit;cursor:pointer;box-shadow:var(--sh)}
+.t .ph{height:84px;font-size:40px;background:linear-gradient(135deg,#0b2a5b,#1d4ea3);color:#fff}
+.t .tt{padding:10px 12px;font-weight:700;color:var(--ac)}.t .tt small{display:block;font-weight:400;color:var(--mut)}
+.ph{background:var(--hi);display:flex;align-items:center;justify-content:center;object-fit:cover;width:100%}
+.it{display:flex;gap:12px;align-items:flex-start}
+.it .ph{flex:0 0 84px;width:84px;height:84px;border-radius:12px;border:1px solid var(--bd);font-size:32px}
+.nm{font-weight:700;color:var(--ac)}.un{font-size:13px;color:var(--mut)}
+.r{display:flex;gap:10px;margin-top:8px;align-items:flex-end}.r>div{flex:1}
+.st{display:flex;align-items:center;gap:6px}
+.st button{width:38px;height:38px;border-radius:10px;border:1px solid var(--bd);background:var(--hi);color:var(--ac);font-size:20px;font-weight:700}
+.st input{text-align:center;padding:8px 2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0b2a5b;border-top:3px solid #8fb4ee;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar span{flex:1;font-size:14px;color:#dbe6fa}
+.bar .b{background:#fff;color:#0b2a5b}
+.b{background:var(--ac);color:var(--act);border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+.b:disabled{opacity:.6}
+.b2,.bar .b2{background:#fff;color:var(--ac);border:1px solid var(--ac)}
+.bk{background:none;border:0;color:var(--ac2);font:inherit;font-weight:600;padding:6px 0;cursor:pointer}
+.ok{border-color:var(--ok)}.ok h2{color:var(--ok);margin:0 0 6px;font-size:18px}
+.bad h2{color:#c0392b;margin:0 0 6px;font-size:18px}
+.e{color:#c0392b;font-size:14px;margin:6px 0}
+.hide{display:none}
+pre{white-space:pre-wrap;font:14px/1.4 inherit;background:var(--hi);border-radius:10px;padding:10px;border:1px solid var(--bd)}
+
+/* ===== Gaya toko online ===== */
+body{padding-bottom:96px}
+.hd{position:sticky;top:0;z-index:5;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 12px;border:0}
+.hd .in,.w{max-width:960px}.bar .in{max-width:928px}
+.hd .in{flex-wrap:wrap;gap:10px}.hd .nmw{flex:1}.hd img{height:38px}.hd .a{font-size:17px}.hd .hs{font-size:12px}
+.cartbtn{position:relative;background:none;border:0;font-size:26px;cursor:pointer;padding:4px 8px}
+.cartbtn b{position:absolute;top:0;right:0;background:#e5484d;color:#fff;border-radius:99px;font-size:11px;min-width:18px;padding:1px 5px}
+.cari{flex-basis:100%;border:0;border-radius:99px;padding:10px 16px}
+.w{padding:12px}
+.banner{background:linear-gradient(135deg,#1d4ea3,#0b2a5b);color:#fff;border-radius:16px;padding:18px;margin-bottom:14px}
+.banner b{display:block;font-size:19px}.banner span{font-size:13px;color:#dbe6fa}
+.kat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#fff;border-radius:16px;padding:12px;box-shadow:var(--sh)}
+.k{align-self:start;background:none;border:0;font:inherit;font-size:12px;color:var(--tx);cursor:pointer;padding:4px}
+.k i{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 auto 4px;border-radius:16px;background:var(--hi);font-style:normal;font-size:26px}
+.k.on i{background:var(--ac)}.k.on{font-weight:700;color:var(--ac)}
+@media(min-width:640px){.kat{grid-template-columns:repeat(7,minmax(0,1fr))}}
+h2.jd{font-size:17px;color:var(--ac);margin:18px 0 10px}
+.prod{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.p{background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;border:2px solid transparent}
+.p.on{border-color:var(--ac2)}
+.p .ph{aspect-ratio:4/3;height:auto;font-size:52px;font-weight:700;color:var(--ac2)}
+.p .bd{padding:8px 10px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.p .nm{font-size:14px}.p .aksi{margin-top:auto;padding-top:6px}
+.add{width:100%;padding:9px;font-size:14px;border-radius:10px}
+.p .st button{flex:0 0 36px}.p .st input{min-width:0}
+.p label{margin-top:6px}
+
+/* ===== Animasi ===== */
+@keyframes naik{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes muncul{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes geser{from{transform:translateY(100%)}to{transform:none}}
+@keyframes lompat{40%{transform:scale(1.5)}70%{transform:scale(.9)}}
+.banner,.kat,.ok,.bad{animation:naik .4s ease backwards}
+.kat{animation-delay:.08s}
+.prod .p{animation:naik .35s ease backwards}
+.prod .p:nth-child(2){animation-delay:.05s}.prod .p:nth-child(3){animation-delay:.1s}.prod .p:nth-child(4){animation-delay:.15s}.prod .p:nth-child(n+5){animation-delay:.2s}
+.cari-aktif .p{animation:none}
+.p{transition:transform .2s,box-shadow .2s,border-color .2s}
+@media(hover:hover){.p:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(11,42,91,.18)}}
+.k i{transition:transform .2s,background .2s}.k:active i{transform:scale(.88)}
+button{transition:transform .12s}button:active{transform:scale(.94)}
+.aksi>*{animation:muncul .22s ease backwards}
+.bar{animation:geser .3s ease}
+.cartbtn b.lompat{animation:lompat .4s ease}
+.ok h2{animation:muncul .5s .2s cubic-bezier(.2,1.6,.4,1) backwards}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ds{font-size:12.5px;line-height:1.4;color:var(--tx)}
+.kat{grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:78px;overflow-x:auto}
+.hd .yay{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#bcd2f7;margin-bottom:2px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#fff;border-radius:99px;padding:4px;box-shadow:var(--sh);margin-bottom:12px}
+.mode button{border:0;background:none;font:inherit;font-weight:700;font-size:14px;padding:10px 6px;border-radius:99px;color:var(--ac);cursor:pointer;transition:background .2s,color .2s}
+.mode button.on{background:var(--ac);color:#fff}
+select{width:100%;font:inherit;color:var(--tx);background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px}
+.p textarea,.p select{padding:7px;font-size:13px}
+.m-baik .mode button.on{background:#c2570c}
+.m-baik .add,.m-baik .kirim{background:#c2570c}
+.m-baik .p.on{border-color:#c2570c}
+.m-baik .banner{background:linear-gradient(135deg,#d9731a,#9a3f06)}
+.m-baik h1,.m-baik h2.jd{color:#9a3f06}
+.cust-btn{display:block;width:100%;text-align:left;background:#fff;border:2px dashed var(--ac2);border-radius:14px;padding:12px 14px;margin:14px 0 4px;font:inherit;color:var(--ac);cursor:pointer}
+.cust-btn b{display:block}.cust-btn span{font-size:13px;color:var(--mut)}
+.m-baik .cust-btn{border-color:#c2570c;color:#9a3f06}
+textarea{resize:vertical;line-height:1.4}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.th{position:relative;width:76px;height:76px}
+.th img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid var(--bd)}
+.th button{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:0;background:#e5484d;color:#fff;font-size:16px;line-height:1;cursor:pointer;padding:0}
+.rv .ph{aspect-ratio:16/6;font-size:34px}
+.ket{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.lbl{align-self:flex-start;font-size:11px;font-weight:700;background:#fff3e0;color:#9a3f06;border-radius:99px;padding:2px 8px}
+.row2{display:flex;gap:8px;margin-top:8px}.row2 button{flex:1;padding:8px;font-size:14px}
+.p.buka{grid-column:1/-1}
+.p.buka .ph{aspect-ratio:16/6;font-size:36px}
+.sm{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:6px}
+.stat{font-size:12.5px;font-weight:700;color:var(--ok)}.stat.no{color:#c0392b}
+.tg{padding:6px 14px;font-size:13px;border-radius:10px;flex:none}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in"><img src="logo.png" alt="" onerror="this.remove()"><div class="nmw"><div class="yay">Yayasan AN - Nur Madani Nusantara</div><div class="a">Permintaan Barang Dapur</div><div class="hs">SPPG · Antar ruangan</div></div><button class="cartbtn" id="cb" aria-label="Keranjang">🛒<b id="badge" class="hide"></b></button><input class="cari" id="cari" type="search" placeholder="Cari barang…" aria-label="Cari barang"></div></header>
+<div class="w"><div class="mode" id="mode"><button class="on" data-m="minta" aria-pressed="true">🛒 Permintaan barang</button><button data-m="baik" aria-pressed="false">🔧 Lapor perbaikan</button></div><div id="v"></div></div>
+<div class="bar hide" id="bar"><div class="in"><span id="sum"></span><button class="b" id="go">Lihat keranjang</button></div></div>
+<script>
+// ===== PENGATURAN =====
+// Alamat skrip Google Sheets kamu
+var URL_SKRIP="https://script.google.com/macros/s/AKfycbwnYY36oc7W7q9Dr0qbNDXs_HI8Fb8RMyIzZq-11m5E2m9mIx7rQkVdvgGmQRUihYaUOg/exec";
+
+// Daftar ruangan (ikon boleh diganti)
+var ROOMS=[["R. Pengolahan", "🍳"], ["R. Persiapan", "🔪"], ["R. Pemorsian", "🍱"], ["R. Cuci Bahan", "🚰"], ["R. Loading In", "🚚"], ["R. Gudang Kering", "🌾"], ["R. Gudang Basah", "🥬"], ["R. Pencucian Ompreng", "🧽"], ["R. Distribusi", "📦"], ["R. Gudang Alat", "🧰"], ["R. Loker", "🔐"], ["APD", "🦺"], ["Alat Kebersihan", "🧹"], ["R. Kantor", "💼"], ["R. Rapat", "👥"], ["R. Mess", "🛏️"], ["R. Pendinginan", "❄️"], ["Lainnya", "➕"]];
+
+// Daftar barang: r = ruangan, n = nama, d = deskripsi
+var KATALOG=[
+{"r": "R. Pengolahan", "n": "Kompor High Pressure", "d": "Kompor bertekanan tinggi untuk memasak porsi besar dengan cepat.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Selang Kompor High Pressure", "d": "Selang penyalur gas untuk kompor high pressure.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Meja Stainless 180 cm", "d": "Meja kerja stainless panjang 180 cm, mudah dibersihkan.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Exhaust", "d": "Penyedot asap dan udara panas di ruang masak.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Rice Timer", "d": "Alat pengatur waktu untuk proses memasak nasi.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "CCTV", "d": "Kamera pengawas untuk memantau ruangan.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Wajan 60 cm", "d": "Wajan diameter 60 cm untuk menumis dan menggoreng.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Wajan 80 cm", "d": "Wajan diameter 80 cm untuk memasak porsi besar.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Termometer Ruangan", "d": "Alat pengukur suhu ruangan.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "APAR", "d": "Alat pemadam api ringan untuk keadaan darurat.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Kipas Angin", "d": "Membantu sirkulasi udara di ruangan.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Centong Sayur", "d": "Sendok besar untuk mengambil sayur dan kuah.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Centong Plastik", "d": "Centong plastik untuk mengambil nasi atau lauk.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Sodet", "d": "Alat untuk membalik dan mengaduk masakan di wajan.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Dandang Besar", "d": "Panci kukus berukuran besar.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Detektor Kebocoran Gas", "d": "Memberi peringatan jika terjadi kebocoran gas.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Toples Bumbu", "d": "Wadah tertutup untuk menyimpan bumbu.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Lampu", "d": "Penerangan ruangan.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Irus", "d": "Sendok sayur untuk mengambil kuah.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Spatula Besar Stainless", "d": "Spatula stainless ukuran besar untuk mengaduk dan membalik masakan.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Spatula Sedang Stainless", "d": "Spatula stainless ukuran sedang untuk mengaduk dan membalik masakan.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Gayung Stainless", "d": "Gayung stainless untuk menuang air atau kuah.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Gayung Plastik", "d": "Gayung plastik untuk menuang air.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Grill Pan", "d": "Wajan pemanggang bergaris.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Cetakan Telur Goreng", "d": "Cetakan agar bentuk telur goreng rapi dan seragam.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Cetakan Telur Kukus", "d": "Cetakan agar telur kukus berbentuk rapi dan seragam.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Pan 24 cm", "d": "Wajan datar diameter 24 cm.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Kompor Biasa 2 Tungku", "d": "Kompor gas dengan dua tungku.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Selang Kompor Biasa", "d": "Selang penyalur gas untuk kompor biasa.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Tabung Gas 12 kg", "d": "Tabung gas 12 kg untuk bahan bakar kompor.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Regulator", "d": "Pengatur tekanan gas dari tabung ke kompor.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Saringan Besar", "d": "Saringan ukuran besar untuk meniriskan bahan.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Saringan Halus", "d": "Saringan berlubang rapat untuk menyaring ampas.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Saringan Sedang", "d": "Saringan ukuran sedang untuk kebutuhan harian.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Deep Fryer", "d": "Alat penggoreng dengan minyak banyak.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Keset Anti Slip", "d": "Alas lantai agar tidak licin.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Sarung Tangan Oven", "d": "Sarung tangan tahan panas untuk mengambil wadah atau nampan dari oven dan kukusan.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Termometer Tembak", "d": "Termometer inframerah untuk mengukur suhu makanan atau permukaan tanpa menyentuh.", "u": "", "f": ""},
+{"r": "R. Pengolahan", "n": "Nampan Rice Steamer", "d": "Nampan untuk menata dan mengukus nasi di rice steamer.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Meja Stainless 180 cm", "d": "Meja kerja stainless panjang 180 cm untuk menyiapkan bahan.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "AC", "d": "Pendingin ruangan berkapasitas 1 PK.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "CCTV", "d": "Kamera pengawas untuk memantau ruangan.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Blender Besar", "d": "Menghaluskan bumbu dan bahan makanan.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Chopper Homelux", "d": "Mencacah bumbu, daging, atau sayur (merek Homelux).", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Chopper Lunalife", "d": "Mencacah bumbu, daging, atau sayur (merek Lunalife).", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Talenan", "d": "Alas untuk memotong bahan makanan.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Pisau Buah", "d": "Pisau untuk mengupas dan memotong buah.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Pisau Daging", "d": "Pisau kuat untuk memotong daging.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Gelas Ukur", "d": "Menakar bahan cair.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Mixer", "d": "Mengocok dan mencampur adonan.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Sendok Takar", "d": "Menakar bumbu dan bahan dalam jumlah kecil.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Tempat Sampah", "d": "Wadah untuk membuang sampah.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Timbangan Digital", "d": "Menimbang berat bahan.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Pisau Kecil", "d": "Pisau kecil untuk pekerjaan yang teliti.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Wastafel Cuci Tangan", "d": "Tempat mencuci tangan.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Tirai Kuning PVC", "d": "Tirai plastik pintu untuk menghalangi serangga dan debu.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Insect Killer", "d": "Alat perangkap dan pembasmi serangga terbang.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Lampu", "d": "Penerangan ruangan.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Asahan Stick", "d": "Batang pengasah untuk merapikan mata pisau.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Batu Asahan", "d": "Batu untuk mengasah dan menajamkan pisau.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Pengasah Pisau", "d": "Alat untuk menajamkan pisau.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Can Opener", "d": "Pembuka kaleng.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Corong 20", "d": "Membantu menuang cairan ke wadah bermulut kecil.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Dispenser", "d": "Penyedia air minum.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Keranjang Bumbu", "d": "Keranjang untuk menata bumbu.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Kocokan Telur", "d": "Mengocok telur dan adonan secara manual.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Kuas Makanan", "d": "Mengoleskan minyak atau saus pada makanan.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Mangkok Stainless", "d": "Mangkok stainless untuk wadah bahan.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Sendok Stainless", "d": "Sendok stainless untuk makan atau mengaduk.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Garpu", "d": "Alat makan dan pembantu mengolah makanan.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Mesin Pemotong Sayur", "d": "Memotong sayur dengan cepat dan seragam.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Pengupas Wortel", "d": "Alat untuk mengupas kulit wortel.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Piring Stainless", "d": "Piring berbahan stainless.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Talenan Kecil", "d": "Talenan ukuran kecil untuk potongan ringan.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Serutan Keju", "d": "Memarut keju.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Serutan Jagung", "d": "Memipil jagung dari tongkolnya.", "u": "", "f": ""},
+{"r": "R. Persiapan", "n": "Mandoline Slicer Stainless", "d": "Alat pengiris sayur dan buah berbahan stainless.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "Centong Nasi Stainless", "d": "Centong stainless untuk mengambil nasi.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "Centong Nasi Bulat", "d": "Centong berbentuk bulat agar porsi nasi seragam.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "Cetakan Nasi Bulat", "d": "Cetakan agar porsi nasi berbentuk bulat dan seragam.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "Rak Stainless 4 Susun", "d": "Rak penyimpanan stainless empat tingkat.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "Meja Stainless 180 cm", "d": "Meja stainless panjang 180 cm untuk memorsikan makanan.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "CCTV", "d": "Kamera pengawas untuk memantau ruangan.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "AC", "d": "Pendingin ruangan berkapasitas 1 PK.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "Insect Killer", "d": "Alat perangkap dan pembasmi serangga terbang.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "Ompreng", "d": "Wadah makan bersekat untuk porsi makanan.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "Tirai Kuning PVC", "d": "Tirai plastik pintu untuk menghalangi serangga dan debu.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "Capitan", "d": "Mengambil makanan tanpa disentuh tangan.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "Termometer Makanan", "d": "Mengukur suhu makanan.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "Wastafel Cuci Tangan", "d": "Tempat mencuci tangan.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "Trolly Makan", "d": "Troli untuk memindahkan makanan.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "Kipas Angin", "d": "Membantu sirkulasi udara di ruangan.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "Lampu", "d": "Penerangan ruangan.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "Nampan Stainless", "d": "Nampan stainless untuk membawa dan menata makanan.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "Pallet 15 cm", "d": "Alas setinggi 15 cm agar barang tidak menyentuh lantai.", "u": "", "f": ""},
+{"r": "R. Pemorsian", "n": "Whiteboard", "d": "Papan tulis untuk catatan dan jadwal.", "u": "", "f": ""},
+{"r": "R. Cuci Bahan", "n": "Wastafel 2 Lubang", "d": "Bak cuci dua lubang untuk mencuci bahan.", "u": "", "f": ""},
+{"r": "R. Cuci Bahan", "n": "Wastafel 1 Lubang", "d": "Bak cuci satu lubang untuk mencuci bahan.", "u": "", "f": ""},
+{"r": "R. Cuci Bahan", "n": "Keran Angsa", "d": "Keran air.", "u": "", "f": ""},
+{"r": "R. Cuci Bahan", "n": "Keranjang Peniris", "d": "Keranjang berlubang untuk meniriskan bahan.", "u": "", "f": ""},
+{"r": "R. Cuci Bahan", "n": "Grease Trap", "d": "Penangkap lemak agar saluran air tidak tersumbat.", "u": "", "f": ""},
+{"r": "R. Cuci Bahan", "n": "Tempat Sampah", "d": "Wadah untuk membuang sampah.", "u": "", "f": ""},
+{"r": "R. Cuci Bahan", "n": "CCTV", "d": "Kamera pengawas untuk memantau ruangan.", "u": "", "f": ""},
+{"r": "R. Loading In", "n": "Trolly Barang", "d": "Troli untuk mengangkut barang.", "u": "", "f": ""},
+{"r": "R. Loading In", "n": "Kontainer Box", "d": "Wadah besar untuk menyimpan dan memindahkan barang.", "u": "", "f": ""},
+{"r": "R. Loading In", "n": "Kontainer Bolong-Bolong", "d": "Kontainer berlubang agar air dan udara mengalir.", "u": "", "f": ""},
+{"r": "R. Loading In", "n": "Pallet 15 cm", "d": "Alas setinggi 15 cm agar barang tidak menyentuh lantai.", "u": "", "f": ""},
+{"r": "R. Loading In", "n": "Keranjang Plastik", "d": "Wadah untuk membawa bahan atau barang.", "u": "", "f": ""},
+{"r": "R. Loading In", "n": "Keranjang Bolong-Bolong", "d": "Keranjang berlubang untuk meniriskan atau membawa bahan.", "u": "", "f": ""},
+{"r": "R. Loading In", "n": "Tempat Sampah", "d": "Wadah untuk membuang sampah.", "u": "", "f": ""},
+{"r": "R. Loading In", "n": "CCTV", "d": "Kamera pengawas untuk memantau ruangan.", "u": "", "f": ""},
+{"r": "R. Loading In", "n": "Timbangan 150 kg", "d": "Timbangan berkapasitas 150 kg untuk barang masuk.", "u": "", "f": ""},
+{"r": "R. Loading In", "n": "Insect Killer", "d": "Alat perangkap dan pembasmi serangga terbang.", "u": "", "f": ""},
+{"r": "R. Gudang Kering", "n": "Rak Stainless 4 Susun", "d": "Rak penyimpanan stainless empat tingkat.", "u": "", "f": ""},
+{"r": "R. Gudang Kering", "n": "AC", "d": "Pendingin ruangan berkapasitas 1 PK.", "u": "", "f": ""},
+{"r": "R. Gudang Kering", "n": "Pallet 15 cm", "d": "Alas setinggi 15 cm agar barang tidak menyentuh lantai.", "u": "", "f": ""},
+{"r": "R. Gudang Kering", "n": "Clear Box", "d": "Kotak bening untuk menyimpan bahan.", "u": "", "f": ""},
+{"r": "R. Gudang Kering", "n": "Clear Box Besar", "d": "Kotak bening bertutup ukuran besar untuk menyimpan bahan.", "u": "", "f": ""},
+{"r": "R. Gudang Kering", "n": "Clear Box Kecil", "d": "Kotak bening bertutup ukuran kecil untuk menyimpan bahan.", "u": "", "f": ""},
+{"r": "R. Gudang Kering", "n": "CCTV", "d": "Kamera pengawas untuk memantau ruangan.", "u": "", "f": ""},
+{"r": "R. Gudang Kering", "n": "Lampu", "d": "Penerangan ruangan.", "u": "", "f": ""},
+{"r": "R. Gudang Basah", "n": "Freezer", "d": "Menyimpan bahan dalam keadaan beku.", "u": "", "f": ""},
+{"r": "R. Gudang Basah", "n": "Chest Freezer", "d": "Lemari pembeku bertipe peti untuk menyimpan bahan beku.", "u": "", "f": ""},
+{"r": "R. Gudang Basah", "n": "Showcase Chiller", "d": "Lemari pendingin berpintu kaca.", "u": "", "f": ""},
+{"r": "R. Gudang Basah", "n": "Kulkas Mini", "d": "Lemari pendingin ukuran kecil.", "u": "", "f": ""},
+{"r": "R. Gudang Basah", "n": "AC", "d": "Pendingin ruangan berkapasitas 1 PK.", "u": "", "f": ""},
+{"r": "R. Gudang Basah", "n": "CCTV", "d": "Kamera pengawas untuk memantau ruangan.", "u": "", "f": ""},
+{"r": "R. Gudang Basah", "n": "Pallet 15 cm", "d": "Alas setinggi 15 cm agar barang tidak menyentuh lantai.", "u": "", "f": ""},
+{"r": "R. Gudang Basah", "n": "Lampu", "d": "Penerangan ruangan.", "u": "", "f": ""},
+{"r": "R. Pencucian Ompreng", "n": "Wastafel 4 Lubang", "d": "Bak cuci empat lubang untuk mencuci ompreng bertahap.", "u": "", "f": ""},
+{"r": "R. Pencucian Ompreng", "n": "CCTV", "d": "Kamera pengawas untuk memantau ruangan.", "u": "", "f": ""},
+{"r": "R. Pencucian Ompreng", "n": "Kipas Angin", "d": "Membantu sirkulasi udara di ruangan.", "u": "", "f": ""},
+{"r": "R. Pencucian Ompreng", "n": "Kontainer Besar", "d": "Wadah besar untuk menampung ompreng atau peralatan.", "u": "", "f": ""},
+{"r": "R. Pencucian Ompreng", "n": "Lampu", "d": "Penerangan ruangan.", "u": "", "f": ""},
+{"r": "R. Pencucian Ompreng", "n": "Tempat Sampah", "d": "Wadah untuk membuang sampah.", "u": "", "f": ""},
+{"r": "R. Pencucian Ompreng", "n": "Grease Trap", "d": "Penangkap lemak agar saluran air tidak tersumbat.", "u": "", "f": ""},
+{"r": "R. Pencucian Ompreng", "n": "Water Heater", "d": "Pemanas air untuk membantu membersihkan lemak.", "u": "", "f": ""},
+{"r": "R. Pencucian Ompreng", "n": "Keran Water Heater", "d": "Keran untuk saluran air panas.", "u": "", "f": ""},
+{"r": "R. Pencucian Ompreng", "n": "Busa Cuci", "d": "Spons untuk mencuci peralatan.", "u": "", "f": ""},
+{"r": "R. Pencucian Ompreng", "n": "Sarung Tangan Cuci", "d": "Pelindung tangan saat mencuci.", "u": "", "f": ""},
+{"r": "R. Pencucian Ompreng", "n": "Mesin Pengering Ompreng", "d": "Mengeringkan ompreng setelah dicuci.", "u": "", "f": ""},
+{"r": "R. Pencucian Ompreng", "n": "Selang Water Heater", "d": "Selang penghubung air untuk pemanas air.", "u": "", "f": ""},
+{"r": "R. Distribusi", "n": "Meja Stainless 180 cm", "d": "Meja stainless panjang 180 cm untuk menata kiriman.", "u": "", "f": ""},
+{"r": "R. Distribusi", "n": "Pallet 15 cm", "d": "Alas setinggi 15 cm agar barang tidak menyentuh lantai.", "u": "", "f": ""},
+{"r": "R. Distribusi", "n": "Lampu", "d": "Penerangan ruangan.", "u": "", "f": ""},
+{"r": "R. Gudang Alat", "n": "Rak Stainless 4 Susun", "d": "Rak penyimpanan stainless empat tingkat.", "u": "", "f": ""},
+{"r": "R. Gudang Alat", "n": "Pallet 15 cm", "d": "Alas setinggi 15 cm agar barang tidak menyentuh lantai.", "u": "", "f": ""},
+{"r": "R. Gudang Alat", "n": "Lampu", "d": "Penerangan ruangan.", "u": "", "f": ""},
+{"r": "R. Gudang Alat", "n": "CCTV", "d": "Kamera pengawas untuk memantau ruangan.", "u": "", "f": ""},
+{"r": "R. Gudang Alat", "n": "Baskom Stainless 50 cm", "d": "Baskom stainless diameter 50 cm.", "u": "", "f": ""},
+{"r": "R. Gudang Alat", "n": "Baskom Stainless Bolong-Bolong Besar", "d": "Baskom berlubang ukuran besar untuk meniriskan.", "u": "", "f": ""},
+{"r": "R. Gudang Alat", "n": "Baskom Stainless Bolong-Bolong Kecil", "d": "Baskom berlubang ukuran kecil untuk meniriskan.", "u": "", "f": ""},
+{"r": "R. Gudang Alat", "n": "Baskom Stainless 60 cm", "d": "Baskom stainless diameter 60 cm.", "u": "", "f": ""},
+{"r": "R. Gudang Alat", "n": "Baskom Stainless 70 cm", "d": "Baskom stainless diameter 70 cm.", "u": "", "f": ""},
+{"r": "R. Gudang Alat", "n": "Bak Besar", "d": "Bak penampung ukuran besar.", "u": "", "f": ""},
+{"r": "R. Gudang Alat", "n": "Ember Tutup Besar", "d": "Ember ukuran besar.", "u": "", "f": ""},
+{"r": "R. Gudang Alat", "n": "Ember Tutup Kecil", "d": "Ember ukuran kecil.", "u": "", "f": ""},
+{"r": "R. Loker", "n": "Kipas Angin", "d": "Membantu sirkulasi udara di ruangan.", "u": "", "f": ""},
+{"r": "R. Loker", "n": "Lampu", "d": "Penerangan ruangan.", "u": "", "f": ""},
+{"r": "R. Loker", "n": "Loker", "d": "Lemari simpan barang pribadi petugas.", "u": "", "f": ""},
+{"r": "R. Loker", "n": "Lemari Loker", "d": "Lemari loker untuk menyimpan barang pribadi.", "u": "", "f": ""},
+{"r": "R. Loker", "n": "Rak Sepatu", "d": "Rak untuk menata sepatu.", "u": "", "f": ""},
+{"r": "APD", "n": "Celemek Kain", "d": "Celemek kain untuk melindungi pakaian.", "u": "", "f": ""},
+{"r": "APD", "n": "Celemek Anti Air", "d": "Celemek kedap air untuk pekerjaan basah.", "u": "", "f": ""},
+{"r": "APD", "n": "Seragam SPPG Dapur", "d": "Pakaian kerja petugas SPPG.", "u": "", "f": ""},
+{"r": "APD", "n": "Seragam Staf", "d": "Seragam kerja untuk staf.", "u": "", "f": ""},
+{"r": "APD", "n": "Sandal Tertutup", "d": "Alas kaki tertutup untuk area kerja.", "u": "", "f": ""},
+{"r": "APD", "n": "Sepatu Boots", "d": "Sepatu tinggi untuk area basah.", "u": "", "f": ""},
+{"r": "APD", "n": "Masker", "d": "Penutup hidung dan mulut untuk menjaga kebersihan.", "u": "", "f": ""},
+{"r": "APD", "n": "Hair Net", "d": "Penutup rambut agar tidak jatuh ke makanan.", "u": "", "f": ""},
+{"r": "APD", "n": "Sarung Tangan Latex", "d": "Sarung tangan latex untuk menangani makanan.", "u": "", "f": ""},
+{"r": "APD", "n": "Sarung Tangan Karet", "d": "Sarung tangan karet untuk pekerjaan basah.", "u": "", "f": ""},
+{"r": "APD", "n": "Kotak P3K", "d": "Perlengkapan pertolongan pertama.", "u": "", "f": ""},
+{"r": "Alat Kebersihan", "n": "Sapu Lantai", "d": "Membersihkan debu dan kotoran di lantai.", "u": "", "f": ""},
+{"r": "Alat Kebersihan", "n": "Alat Pel Lantai", "d": "Mengepel lantai.", "u": "", "f": ""},
+{"r": "Alat Kebersihan", "n": "Serokan Sampah", "d": "Mengumpulkan sampah hasil sapuan.", "u": "", "f": ""},
+{"r": "Alat Kebersihan", "n": "Serokan Air", "d": "Mendorong genangan air di lantai.", "u": "", "f": ""},
+{"r": "Alat Kebersihan", "n": "Lap Microfiber", "d": "Lap serat halus untuk mengelap permukaan.", "u": "", "f": ""},
+{"r": "Alat Kebersihan", "n": "Lap Kanebo", "d": "Lap penyerap air.", "u": "", "f": ""},
+{"r": "Alat Kebersihan", "n": "Sikat Gagang Panjang", "d": "Menyikat lantai dan area yang sulit dijangkau.", "u": "", "f": ""},
+{"r": "Alat Kebersihan", "n": "Sikat Gagang Pendek", "d": "Menyikat permukaan dan peralatan.", "u": "", "f": ""},
+{"r": "Alat Kebersihan", "n": "Ember Tutup Kecil", "d": "Ember kecil untuk keperluan bersih-bersih.", "u": "", "f": ""},
+{"r": "Alat Kebersihan", "n": "Selang Air", "d": "Mengalirkan air untuk pembersihan.", "u": "", "f": ""},
+{"r": "Alat Kebersihan", "n": "Wiper Pembersih Kaca", "d": "Menyapu air dari kaca atau permukaan.", "u": "", "f": ""},
+{"r": "R. Kantor", "n": "Printer", "d": "Mencetak dokumen.", "u": "", "f": ""},
+{"r": "R. Kantor", "n": "Laptop", "d": "Komputer untuk pekerjaan administrasi.", "u": "", "f": ""},
+{"r": "R. Kantor", "n": "CCTV", "d": "Kamera pengawas untuk memantau ruangan.", "u": "", "f": ""},
+{"r": "R. Kantor", "n": "Meja Kantor", "d": "Meja kerja administrasi.", "u": "", "f": ""},
+{"r": "R. Kantor", "n": "Kursi Kantor", "d": "Kursi kerja.", "u": "", "f": ""},
+{"r": "R. Kantor", "n": "AC", "d": "Pendingin ruangan berkapasitas 1 PK.", "u": "", "f": ""},
+{"r": "R. Kantor", "n": "Lemari Arsip", "d": "Tempat menyimpan berkas.", "u": "", "f": ""},
+{"r": "R. Kantor", "n": "Tempat Sampah", "d": "Wadah untuk membuang sampah.", "u": "", "f": ""},
+{"r": "R. Kantor", "n": "Lampu", "d": "Penerangan ruangan.", "u": "", "f": ""},
+{"r": "R. Kantor", "n": "Stop Kontak Terminal", "d": "Menambah colokan listrik.", "u": "", "f": ""},
+{"r": "R. Kantor", "n": "Dispenser", "d": "Penyedia air minum.", "u": "", "f": ""},
+{"r": "R. Kantor", "n": "Gelas Minum Plastik", "d": "Wadah minum.", "u": "", "f": ""},
+{"r": "R. Kantor", "n": "Terminal T", "d": "Colokan cabang berbentuk T.", "u": "", "f": ""},
+{"r": "R. Kantor", "n": "Printer Label", "d": "Mencetak label atau stiker.", "u": "", "f": ""},
+{"r": "R. Kantor", "n": "Whiteboard", "d": "Papan tulis untuk catatan dan jadwal.", "u": "", "f": ""},
+{"r": "R. Kantor", "n": "Colokan Kantor", "d": "Colokan listrik untuk keperluan kantor.", "u": "", "f": ""},
+{"r": "R. Rapat", "n": "Meja Rapat", "d": "Meja untuk pertemuan.", "u": "", "f": ""},
+{"r": "R. Rapat", "n": "Kursi Rapat", "d": "Kursi untuk peserta rapat.", "u": "", "f": ""},
+{"r": "R. Rapat", "n": "CCTV", "d": "Kamera pengawas untuk memantau ruangan.", "u": "", "f": ""},
+{"r": "R. Rapat", "n": "AC", "d": "Pendingin ruangan berkapasitas 1 PK.", "u": "", "f": ""},
+{"r": "R. Mess", "n": "Kasur", "d": "Alas tidur.", "u": "", "f": ""},
+{"r": "R. Mess", "n": "AC", "d": "Pendingin ruangan berkapasitas 1 PK.", "u": "", "f": ""},
+{"r": "R. Mess", "n": "Lampu", "d": "Penerangan ruangan.", "u": "", "f": ""},
+{"r": "R. Mess", "n": "Guling", "d": "Bantal peluk untuk tidur.", "u": "", "f": ""},
+{"r": "R. Mess", "n": "Sprei", "d": "Kain penutup kasur.", "u": "", "f": ""},
+{"r": "R. Mess", "n": "Bantal", "d": "Alas kepala saat tidur.", "u": "", "f": ""},
+{"r": "R. Mess", "n": "Selimut", "d": "Kain penghangat saat tidur.", "u": "", "f": ""},
+{"r": "R. Mess", "n": "Jemuran", "d": "Tempat menjemur pakaian.", "u": "", "f": ""},
+{"r": "R. Mess", "n": "Dispenser", "d": "Penyedia air minum.", "u": "", "f": ""},
+{"r": "R. Mess", "n": "Lemari Pakaian", "d": "Lemari untuk menyimpan pakaian di ruang mess.", "u": "", "f": ""},
+{"r": "R. Pendinginan", "n": "AC", "d": "Pendingin ruangan berkapasitas 1 PK.", "u": "", "f": ""},
+{"r": "R. Pendinginan", "n": "Meja Stainless 180 cm", "d": "Meja stainless panjang 180 cm untuk mendinginkan makanan.", "u": "", "f": ""},
+{"r": "R. Pendinginan", "n": "Rak Stainless 4 Susun", "d": "Rak stainless empat tingkat.", "u": "", "f": ""},
+{"r": "R. Pendinginan", "n": "Kipas Angin", "d": "Membantu sirkulasi udara dan pendinginan.", "u": "", "f": ""},
+{"r": "Lainnya", "n": "Mesin Pendorong Air", "d": "Pompa untuk menambah tekanan air.", "u": "", "f": ""},
+{"r": "Lainnya", "n": "Mesin Semi Jet Pump", "d": "Pompa air tipe semi jet.", "u": "", "f": ""},
+{"r": "Lainnya", "n": "Filter Air", "d": "Menyaring kotoran pada air.", "u": "", "f": ""},
+{"r": "Lainnya", "n": "Genset", "d": "Sumber listrik cadangan saat listrik padam.", "u": "", "f": ""},
+{"r": "Lainnya", "n": "Mesin Pengupas Telur", "d": "Mengupas cangkang telur rebus.", "u": "", "f": ""},
+{"r": "Lainnya", "n": "Gerbang", "d": "Pintu pagar masuk area.", "u": "", "f": ""},
+{"r": "Lainnya", "n": "Pintu Kaca", "d": "Pintu berbahan kaca.", "u": "", "f": ""},
+{"r": "Lainnya", "n": "Decoder CCTV", "d": "Perangkat perekam dan pengolah gambar kamera CCTV.", "u": "", "f": ""},
+{"r": "Lainnya", "n": "Epoxy Blue Propan 15L", "d": "Cat epoxy biru Propan kemasan 15 liter untuk lantai dan dinding.", "u": "", "f": ""},
+{"r": "Lainnya", "n": "Epoxy Nippon 1L", "d": "Cat epoxy Nippon kemasan 1 liter untuk lantai dan dinding.", "u": "", "f": ""},
+{"r": "Lainnya", "n": "Insert", "d": "Wadah insert (pan) untuk menyimpan dan menyajikan makanan.", "u": "", "f": ""},
+{"r": "Lainnya", "n": "Jerigen 1L", "d": "Jerigen ukuran 1 liter.", "u": "", "f": ""},
+{"r": "Lainnya", "n": "Jerigen 5L", "d": "Jerigen ukuran 5 liter.", "u": "", "f": ""},
+{"r": "Lainnya", "n": "Lampu LED", "d": "Lampu LED untuk penerangan.", "u": "", "f": ""}
+],status="ok";
+// ======================
+
+var cart={},rep={},mode="minta",view="cat",cur=null,info={dapur:"",pemohon:"",ket:"",prio:"Biasa",jabatan:""},fotos=[];
+var KOND=["Rusak ringan","Rusak berat","Hilang","Perlu servis"],PRIO=["Biasa","Segera","Darurat"],JAB=["Kepala SPPG","Mitra","Aslap","Chef","Ahli Gizi","Akuntan"],
+DAPUR=["SPPG Serang Sayabulu","SPPG Serang Kaligandu 2","SPPG Walantaka Kalodran 4","SPPG Petir Mekarbaru 3","SPPG Tirtayasa Sujung 3","SPPG Cempaka Warunggunung","SPPG Tanara Tenjoayu","SPPG Waringinkurung","SPPG Pasanggrahan 1","SPPG Pasanggrahan 2"];
+function C(){return mode==="minta"?cart:rep}
+var KU={minta:[],baik:[]},edit=null;
+var V=document.getElementById("v"),BAR=document.getElementById("bar"),SUM=document.getElementById("sum");
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function cnt(){var c=C();return Object.keys(c).filter(function(k){return c[k].q>0}).length+KU[mode].length}
+function bar(){var n=cnt();BAR.classList.toggle("hide",!(n&&view==="cat"));SUM.textContent=n+(mode==="minta"?" barang di keranjang":" barang dilaporkan");document.getElementById("go").textContent=mode==="minta"?"Lihat keranjang":"Kirim laporan";var cb=document.getElementById("cb");cb.firstChild.nodeValue=mode==="minta"?"🛒":"🔧";cb.setAttribute("aria-label",mode==="minta"?"Keranjang":"Laporan perbaikan");var g=document.getElementById("badge");if(n&&g.textContent!==String(n)){g.classList.remove("lompat");void g.offsetWidth;g.classList.add("lompat")}g.textContent=n;g.classList.toggle("hide",!n)}
+function render(){V.textContent="";if(view==="cat")home();else if(view==="review")review();else if(view==="custom")kustom();bar()}
+function photo(it){
+ var ganti=function(){return el("div","ph",it.n.charAt(0).toUpperCase())};
+ if(it.f){var i=el("img","ph");i.src=it.f;i.alt=it.n;i.loading="lazy";i.onerror=function(){i.replaceWith(ganti())};return i}
+ return ganti();
+}
+var CARI=document.getElementById("cari");
+function home(){
+ if(status==="loading"){V.appendChild(el("p","s","Memuat katalog…"));return}
+ if(status==="error"){V.appendChild(el("p","e","Katalog belum bisa dimuat. Periksa sinyal, lalu coba lagi."));var rb=el("button","b","Coba lagi");rb.onclick=load;V.appendChild(rb);return}
+ var t=CARI.value.trim().toLowerCase();
+ if(!t){
+  var bn=el("div","banner");bn.appendChild(el("b","",mode==="minta"?"Mau minta barang apa?":"Ada barang yang rusak?"));bn.appendChild(el("span","",mode==="minta"?"Pilih barang, masukkan ke keranjang, lalu kirim.":"Pilih barang, jelaskan kerusakannya, lalu kirim laporan."));V.appendChild(bn);
+  var g=el("div","kat");
+  [["","🛍️"]].concat(ROOMS).forEach(function(rm){
+   var aktif=(cur||"")===rm[0],b=el("button",aktif?"k on":"k");b.appendChild(el("i","",rm[1]));b.appendChild(el("span","",rm[0]?rm[0].replace("R. ",""):"Semua"));
+   b.setAttribute("aria-pressed",aktif);b.onclick=function(){cur=rm[0]||null;render()};g.appendChild(b);
+  });
+  V.appendChild(g);
+ }
+ V.appendChild(tombolKustom("cat"));
+ V.appendChild(el("h2","jd",t?"Hasil pencarian":(cur||"Semua barang")));
+ var p=el("div",t?"prod cari-aktif":"prod"),n=0;
+ var sudah={};
+ KATALOG.forEach(function(x,k){if(t?(x.n+" "+x.r).toLowerCase().indexOf(t)>=0:(!cur||x.r===cur)){
+  // Di "Semua" dan pencarian, barang bernama sama (ada di beberapa ruangan) hanya tampil sekali
+  if(t||!cur){var kn=x.n.toLowerCase().replace(/[^a-z0-9]/g,"");if(sudah[kn])return;sudah[kn]=1}
+  n++;p.appendChild(card(x,k))}});
+ V.appendChild(n?p:el("p","s",t?"Barang tidak ditemukan.":"Belum ada barang di ruangan ini."));
+}
+function picker(arr,onchg){
+ var w=el("div"),fi=el("input"),th=el("div","thumbs");fi.type="file";fi.accept="image/*";fi.multiple=true;
+ function gambar(){th.textContent="";arr.forEach(function(fl,i){
+  var d=el("div","th"),im=el("img"),x=el("button","","×");im.src=URL.createObjectURL(fl);im.alt="Foto "+(i+1);
+  x.type="button";x.setAttribute("aria-label","Hapus foto "+(i+1));x.onclick=function(){arr.splice(i,1);gambar();if(onchg)onchg()};d.append(im,x);th.appendChild(d)})}
+ fi.onchange=function(){Array.prototype.push.apply(arr,fi.files);fi.value="";gambar();if(onchg)onchg()};
+ w.append(fi,th);gambar();return w;
+}
+function card(x,k){
+ var B=mode==="baik",K=C(),r=K[k]||(K[k]=B?{q:0,kond:KOND[0],ket:"",files:[],buka:true}:{q:0,s:"",ket:"",files:[],buka:true}),c=el("div","p");
+ c.appendChild(photo(x));
+ var d=el("div","bd");d.appendChild(el("div","nm",x.n));d.appendChild(el("div","un",x.r));d.appendChild(el("div","ds",x.d));
+ var a=el("div","aksi");d.appendChild(a);c.appendChild(d);
+ function isi(){
+  a.textContent="";var on=r.q>0;c.classList.toggle("on",on);c.classList.toggle("buka",on&&r.buka);
+  if(!on){var t=el("button","b add",B?"Laporkan rusak":"+ Keranjang");
+   t.onclick=function(){terbang(t);r.q=1;r.buka=true;isi();bar();setTimeout(function(){c.scrollIntoView({behavior:"smooth",block:"center"})},80)};a.appendChild(t);return}
+  var hd=el("div","sm"),stat=el("div","stat"),tg=el("button","b b2 tg",r.buka?"Tutup":"Buka");
+  function upd(){var ok=r.ket.trim()&&r.files.length;stat.className=ok?"stat":"stat no";stat.textContent=r.q+" unit · "+(ok?"✓ lengkap":"⚠ belum lengkap")}
+  upd();tg.onclick=function(){r.buka=!r.buka;isi()};hd.append(stat,tg);a.appendChild(hd);
+  if(!r.buka)return;
+  a.appendChild(el("label","",B?"Jumlah yang rusak":"Jumlah diminta"));
+  var st=el("div","st"),mi=el("button","","−"),pl=el("button","","+"),q=el("input");
+  mi.setAttribute("aria-label","Kurangi");pl.setAttribute("aria-label","Tambah");q.setAttribute("aria-label","Jumlah");
+  q.type="number";q.min=0;q.inputMode="decimal";q.value=r.q;
+  mi.onclick=function(){r.q=Math.max(0,r.q-1);isi();bar()};pl.onclick=function(){r.q++;q.value=r.q;upd();bar()};
+  q.oninput=function(){r.q=Math.max(0,+q.value||0);upd();bar()};q.onchange=function(){isi()};
+  st.append(mi,q,pl);a.appendChild(st);
+  if(B){
+   a.appendChild(el("label","","Kondisi"));
+   var sk=el("select");KOND.forEach(function(o){var op=el("option","",o);op.value=o;sk.appendChild(op)});sk.value=r.kond;sk.onchange=function(){r.kond=sk.value};a.appendChild(sk);
+  }else{
+   a.appendChild(el("label","","Sisa stok di dapur"));
+   var si=el("input");si.type="number";si.min=0;si.inputMode="decimal";si.placeholder="0";si.value=r.s;si.oninput=function(){r.s=si.value};a.appendChild(si);
+  }
+  a.appendChild(el("label","","Keterangan *"));
+  var ta=el("textarea");ta.rows=4;ta.maxLength=2000;
+  ta.placeholder=B?"Apa yang rusak, sejak kapan, dan bagaimana gejalanya.":"Apa yang kurang, berapa tambahan yang dibutuhkan, dan alasannya.";
+  ta.value=r.ket;ta.oninput=function(){r.ket=ta.value;upd()};a.appendChild(ta);
+  a.appendChild(el("label","",B?"Foto bukti barang rusak * (wajib, boleh banyak)":"Foto bukti kekurangan atau kebutuhan penambahan * (wajib, boleh banyak)"));
+  a.appendChild(picker(r.files,upd));
+ }
+ c.bukaKartu=function(){if(r.q>0&&!r.buka){r.buka=true;isi()}};
+ isi();return c;
+}
+function terbang(dari){
+ if(!document.body.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var a=dari.getBoundingClientRect(),b=document.getElementById("cb").getBoundingClientRect(),d=el("div");
+ var x=a.left+a.width/2-9,y=a.top+a.height/2-9;
+ d.style.cssText="position:fixed;z-index:20;width:18px;height:18px;border-radius:50%;background:#e5484d;pointer-events:none;left:"+x+"px;top:"+y+"px";
+ document.body.appendChild(d);
+ d.animate([{transform:"none"},{transform:"translate("+(b.left+b.width/2-9-x)+"px,"+(b.top+b.height/2-9-y)+"px) scale(.5)",opacity:.6}],{duration:550,easing:"cubic-bezier(.5,-0.3,.7,1)"}).onfinish=function(){d.remove()};
+}
+function tombolKustom(dari){
+ var B=mode==="baik",b=el("button","cust-btn");
+ b.appendChild(el("b","","➕ "+(B?"Barang rusak tidak ada di daftar?":"Barang tidak ada di daftar?")));
+ b.appendChild(el("span","","Ajukan "+(B?"perbaikan":"permintaan")+" barang kustom (wajib foto)"));
+ b.onclick=function(){bukaKustom(-1,dari)};return b;
+}
+function bukaKustom(i,dari){
+ var d=i>=0?Object.assign({},KU[mode][i],{files:KU[mode][i].files.slice()}):{n:"",r:"",q:"1",kond:KOND[0],ket:"",files:[]};
+ edit={i:i,dari:dari,d:d};view="custom";render();scrollTo(0,0);
+}
+function kustom(){
+ var B=mode==="baik",d=edit.d,er=el("div","e");
+ var bk=el("button","bk","← Kembali");bk.onclick=function(){view=edit.dari;render()};V.appendChild(bk);
+ V.appendChild(el("h1","",B?"Perbaikan barang kustom":"Permintaan barang kustom"));
+ V.appendChild(el("p","s",(B?"Barang yang rusak tidak ada di daftar? Isi di sini.":"Barang yang dibutuhkan tidak ada di daftar? Isi di sini.")+" Foto wajib diunggah."));
+ var f=el("div","c");
+ var fld=function(l,tag,key,ph){f.appendChild(el("label","",l));var i=el(tag);if(ph)i.placeholder=ph;i.value=d[key];i.oninput=function(){d[key]=i.value;er.textContent=""};f.appendChild(i);return i};
+ fld(B?"Nama barang yang rusak *":"Nama barang *","input","n","mis. Mesin penggiling bumbu");
+ f.appendChild(el("label","","Ruangan / lokasi"));
+ var sr=el("select"),o0=el("option","","Pilih ruangan (opsional)");o0.value="";sr.appendChild(o0);
+ ROOMS.forEach(function(rm){var o=el("option","",rm[0]);o.value=rm[0];sr.appendChild(o)});
+ sr.value=d.r;sr.onchange=function(){d.r=sr.value};f.appendChild(sr);
+ var q=fld(B?"Jumlah yang rusak *":"Jumlah diminta *","input","q");q.type="number";q.min=1;q.inputMode="decimal";
+ if(B){
+  f.appendChild(el("label","","Kondisi"));
+  var sk=el("select");KOND.forEach(function(o){var op=el("option","",o);op.value=o;sk.appendChild(op)});sk.value=d.kond;sk.onchange=function(){d.kond=sk.value};f.appendChild(sk);
+ }
+ f.appendChild(el("label","",B?"Keterangan kerusakan *":"Keterangan barang *"));
+ var ta=el("textarea"),ct=el("div","un");ta.rows=7;ta.maxLength=2000;
+ ta.placeholder=B?"Jelaskan sedetail mungkin: apa yang rusak, sejak kapan, gejalanya, dan dampaknya pada pekerjaan.":"Jelaskan sedetail mungkin: ukuran, merek, spesifikasi, kegunaan, dan alasan barang ini dibutuhkan.";
+ ta.value=d.ket;var hit=function(){ct.textContent=ta.value.length+" / 2000 karakter"};hit();
+ ta.oninput=function(){d.ket=ta.value;er.textContent="";hit()};f.append(ta,ct);
+ f.appendChild(el("label","",B?"Foto bukti barang rusak * (wajib, minimal 1, boleh banyak)":"Foto bukti kekurangan atau kebutuhan barang * (wajib, minimal 1, boleh banyak)"));
+ f.appendChild(picker(d.files,function(){er.textContent=""}));V.appendChild(f);V.appendChild(er);
+ var sv=el("button","b kirim",edit.i>=0?"Simpan perubahan":(B?"Tambahkan ke laporan":"Tambahkan ke keranjang"));
+ sv.onclick=function(){
+  if(!d.n.trim()){er.textContent="Nama barang wajib diisi.";return}
+  if(!(+d.q>=1)){er.textContent="Jumlah minimal 1.";return}
+  if(!d.ket.trim()){er.textContent=B?"Jelaskan kerusakannya di kolom keterangan.":"Jelaskan barangnya di kolom keterangan.";return}
+  if(!d.files.length){er.textContent="Foto wajib diunggah, minimal 1.";return}
+  d.n=d.n.trim();d.ket=d.ket.trim();d.q=String(+d.q);
+  if(edit.i>=0)KU[mode][edit.i]=d;else KU[mode].push(d);
+  view=edit.dari;render();scrollTo(0,0);
+ };V.appendChild(sv);
+}
+function kartuKustom(c,i){
+ var B=mode==="baik",p=el("div","p kc on"),im=el("img","ph");
+ im.src=URL.createObjectURL(c.files[0]);im.alt=c.n;p.appendChild(im);
+ var d=el("div","bd");d.appendChild(el("span","lbl","Kustom"));d.appendChild(el("div","nm",c.n));
+ d.appendChild(el("div","un",(c.r||"Ruangan tidak dipilih")+" · "+c.q+" unit"+(B?" · "+c.kond:"")));
+ d.appendChild(el("div","ket",c.ket));d.appendChild(el("div","un",c.files.length+" foto"));
+ var r2=el("div","row2"),u=el("button","b b2","Ubah"),h=el("button","b b2","Hapus");
+ u.onclick=function(){bukaKustom(i,"review")};h.onclick=function(){KU[mode].splice(i,1);render()};
+ r2.append(u,h);d.appendChild(r2);p.appendChild(d);return p;
+}
+function keranjang(){view="review";render();scrollTo(0,0)}
+document.getElementById("go").onclick=keranjang;
+document.getElementById("cb").onclick=keranjang;
+CARI.oninput=function(){view="cat";render()};
+function lines(r){
+ var fn=function(x){return x.foto?" ["+x.foto.length+" foto]":""};
+ if(r.jenis==="perbaikan"){
+  var p="LAPORAN PERBAIKAN\nDapur: "+r.dapur+"\nPelapor: "+(r.pemohon?r.pemohon+" — ":"")+r.jabatan+"\nPrioritas: "+r.prio+"\n\n";
+  r.items.forEach(function(x,i){p+=(i+1)+". "+x.nama+" ("+x.ruangan+") — "+x.jumlah+" unit, "+x.kondisi+"\n   "+x.ket+fn(x)+"\n"});
+  if(r.ket)p+="\nKeterangan: "+r.ket;return p;
+ }
+ var t="PERMINTAAN BARANG\nDapur: "+r.dapur+"\nPemohon: "+(r.pemohon?r.pemohon+" — ":"")+r.jabatan+"\n\n";
+ r.items.forEach(function(x,i){t+=(i+1)+". "+x.nama+(x.ukuran?" ("+x.ukuran+")":"")+" — minta "+x.jumlah+(x.sisa===null?"":", sisa stok "+x.sisa)+(x.ruangan?" ("+x.ruangan+")":"")+"\n"+(x.ket?"   "+x.ket+fn(x)+"\n":"")});
+ if(r.ket)t+="\nKeterangan: "+r.ket;return t;
+}
+function shrink(f){return new Promise(function(res,rej){var im=new Image();im.onload=function(){var r=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*r;c.height=im.height*r;c.getContext("2d").drawImage(im,0,0,c.width,c.height);var tp=(f.type==="image/png"||f.type==="image/webp")?f.type:"image/jpeg";res(c.toDataURL(tp,.7))};im.onerror=rej;im.src=URL.createObjectURL(f)})}
+function review(){
+ var B=mode==="baik",K=C(),els={};
+ var b=el("button","bk","← Lanjut pilih barang");b.onclick=function(){view="cat";render()};V.appendChild(b);
+ V.appendChild(el("h1","",B?"Kirim laporan perbaikan":"Kirim permintaan"));
+ var f=el("div","c"),mk=function(l,id,tag,ph){f.appendChild(el("label","",l));var i=el(tag);if(tag==="textarea")i.rows=2;i.placeholder=ph;i.value=info[id];i.oninput=function(){info[id]=i.value};f.appendChild(i)};
+ f.appendChild(el("label","",B?"Dapur pelapor *":"Dapur peminta *"));
+ var sd=el("select"),od=el("option","","Pilih dapur");od.value="";sd.appendChild(od);
+ DAPUR.forEach(function(o){var op=el("option","",o);op.value=o;sd.appendChild(op)});sd.value=info.dapur;sd.onchange=function(){info.dapur=sd.value};f.appendChild(sd);
+ mk(B?"Nama pelapor":"Nama pemohon","pemohon","input","Nama Anda");
+ f.appendChild(el("label","",B?"Jabatan pelapor *":"Jabatan peminta *"));
+ var sj=el("select"),oj=el("option","","Pilih jabatan");oj.value="";sj.appendChild(oj);
+ JAB.forEach(function(o){var op=el("option","",o);op.value=o;sj.appendChild(op)});sj.value=info.jabatan;sj.onchange=function(){info.jabatan=sj.value};f.appendChild(sj);
+ if(B){
+  f.appendChild(el("label","","Prioritas"));
+  var sp=el("select");PRIO.forEach(function(o){var op=el("option","",o);op.value=o;sp.appendChild(op)});sp.value=info.prio;sp.onchange=function(){info.prio=sp.value};f.appendChild(sp);
+  f.appendChild(el("div","un","Darurat: berbahaya atau menghentikan kegiatan memasak."));
+  mk("Keterangan tambahan","ket","textarea","mis. bocor sejak kemarin pagi");
+ }else mk("Keterangan tambahan","ket","textarea","mis. dibutuhkan sebelum Jumat");
+ V.appendChild(f);
+ V.appendChild(el("h2","jd",B?"Barang yang dilaporkan":"Isi keranjang"));
+ V.appendChild(el("p","s","Ketuk Buka pada barang untuk mengisi atau mengubah jumlah, keterangan, dan foto."));
+ var l=el("div","prod rv");l.style.marginBottom="12px";l.style.gridTemplateColumns="repeat(auto-fill,minmax(260px,1fr))";
+ KATALOG.forEach(function(x,k){var c=K[k];if(c&&c.q>0)l.appendChild(els[k]=card(x,k))});
+ KU[mode].forEach(function(c,i){l.appendChild(kartuKustom(c,i))});
+ V.appendChild(cnt()?l:el("p","s",B?"Belum ada barang yang dilaporkan.":"Keranjang masih kosong."));
+ V.appendChild(tombolKustom("review"));
+ var pf=el("div","c");
+ pf.appendChild(el("label","","Foto tambahan (opsional, boleh banyak)"));
+ pf.appendChild(picker(fotos));V.appendChild(pf);
+ var er=el("div","e");V.appendChild(er);
+ var s=el("button","b kirim",B?"Kirim laporan":"Kirim permintaan");
+ s.onclick=async function(){
+  var r={jenis:B?"perbaikan":"permintaan",jabatan:info.jabatan,dapur:info.dapur.trim(),pemohon:info.pemohon.trim(),ket:info.ket.trim(),items:[],foto:[]},pend=[],bad=[];
+  if(B)r.prio=info.prio;
+  KATALOG.forEach(function(x,k){var c=K[k];if(!(c&&c.q>0))return;
+   var it=B?{nama:x.n,ruangan:x.r,jumlah:c.q,kondisi:c.kond,ket:c.ket.trim()}:{nama:x.n+" - "+x.r,ukuran:x.u||"",jumlah:c.q,sisa:c.s===""?null:+c.s,ket:c.ket.trim()};
+   if(!it.ket||!c.files.length)bad.push(k);
+   r.items.push(it);pend.push([it,c.files])});
+  KU[mode].forEach(function(c){
+   var it=B?{nama:"[KUSTOM] "+c.n,ruangan:c.r||"-",jumlah:+c.q,kondisi:c.kond,ket:c.ket,kustom:true}:{nama:"[KUSTOM] "+c.n,ukuran:"",jumlah:+c.q,sisa:null,ruangan:c.r,ket:c.ket,kustom:true};
+   r.items.push(it);pend.push([it,c.files])});
+  if(!r.items.length){er.textContent=B?"Belum ada barang yang dilaporkan.":"Keranjang masih kosong.";return}
+  if(!r.dapur){er.textContent=B?"Pilih dapur pelapor.":"Pilih dapur peminta.";return}
+  if(!r.jabatan){er.textContent=B?"Pilih jabatan pelapor.":"Pilih jabatan peminta.";return}
+  if(bad.length){
+   er.textContent="Lengkapi keterangan dan foto untuk: "+KATALOG[bad[0]].n+(bad.length>1?" dan "+(bad.length-1)+" barang lain":"")+".";
+   var e0=els[bad[0]];if(e0){e0.bukaKartu();e0.scrollIntoView({behavior:"smooth",block:"center"})}return}
+  var total=fotos.length;pend.forEach(function(p){total+=p[1].length});
+  var sudah=0,nm="",pesan=function(){s.textContent="Menyiapkan foto "+sudah+"/"+total+"…"};
+  s.disabled=true;er.textContent="";pesan();
+  try{for(var i=0;i<fotos.length;i++){r.foto.push(await shrink(fotos[i]));sudah++;pesan()}}catch(e){r.foto=[]}
+  try{
+   for(var n=0;n<pend.length;n++){
+    nm=pend[n][0].nama;var fo=[];
+    for(var m=0;m<pend[n][1].length;m++){fo.push(await shrink(pend[n][1][m]));sudah++;pesan()}
+    pend[n][0].foto=fo;
+   }
+  }catch(e){er.textContent="Foto tidak bisa diproses untuk: "+nm+". Hapus foto itu lalu pilih foto lain (JPG atau PNG).";s.disabled=false;s.textContent=B?"Kirim laporan":"Kirim permintaan";return}
+  s.textContent="Mengirim…";
+  try{
+   var res=await fetch(URL_SKRIP,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(r)});
+   var j=await res.json();
+   if(j.ok)done(r,true,"");else done(r,false,"Server menolak: "+(j.error||"tidak diketahui"));
+  }catch(e){done(r,false,"Tidak bisa memastikan "+(B?"laporan":"permintaan")+" terkirim.")}
+ };V.appendChild(s);
+}
+function done(r,ok,msg){
+ var B=r.jenis==="perbaikan",kata=B?"Laporan":"Permintaan";
+ V.textContent="";var t=lines(r),d=el("div",ok?"c ok":"c bad");
+ d.appendChild(el("h2","",ok?"✅ "+kata+" terkirim":kata+" belum terkirim"));
+ d.appendChild(el("div","s",ok?kata+" sudah tercatat. Anda bisa menyimpan salinannya:":msg+" Kirim salinan ini lewat chat, atau coba lagi nanti:"));
+ d.appendChild(el("pre","",t));
+ var cp=el("button","b","Salin pesan"),wa=el("button","b b2","WhatsApp"),nw=el("button","b b2",ok?kata+" baru":"Coba lagi");
+ cp.onclick=function(){try{navigator.clipboard.writeText(t);cp.textContent="Tersalin ✓"}catch(e){}};
+ wa.onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")};
+ nw.onclick=function(){if(ok){if(B){rep={};KU.baik=[]}else{cart={};KU.minta=[]}info.ket="";info.prio="Biasa";fotos=[];view="cat"}else view="review";render()};
+ d.append(cp," ",wa," ",nw);V.appendChild(d);
+}
+// Foto tetap diambil dari tab "Katalog" bila nama barangnya sama
+function load(){
+ render();
+ fetch(URL_SKRIP).then(function(r){return r.json()}).then(function(j){
+  if(!j.ok)return;var peta={},ada=false;
+  var kunci=function(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"")};
+  var fotos=j.fotos||{},nama=j.nama||{};
+  (j.items||[]).forEach(function(x){if(x.f)peta[kunci(x.n)]=x.f});
+  // 1) Cocok persis: nama barang = nama file
+  var belumB={},belumF={};
+  KATALOG.forEach(function(x){var k=kunci(x.n),f=peta[k]||fotos[k];if(f){x.f=f;ada=true}else belumB[k]=1});
+  Object.keys(fotos).forEach(function(k){var pakai=KATALOG.some(function(x){return kunci(x.n)===k});if(!pakai)belumF[k]=1});
+  // 2) Cocok sebagian (satu nama memuat nama lain), hanya bila tepat satu pasangan.
+  //    Nama barang lalu diganti mengikuti nama file di Drive.
+  var bagus=function(s){return String(s).replace(/[_]+/g," ").replace(/\s+/g," ").trim().replace(/(^|\s)([a-z])/g,function(m,p,c){return p+c.toUpperCase()})};
+  // Dibandingkan per kata: semua kata dari nama yang lebih pendek harus ada di nama yang lebih panjang
+  var kata=function(s){return String(s).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)};
+  var isi=function(a,b){return a.every(function(w){return b.indexOf(w)>=0})};
+  var mirip=function(a,b){return a.length&&b.length&&(isi(a,b)||isi(b,a))};
+  var nb={};KATALOG.forEach(function(x){nb[kunci(x.n)]=kata(x.n)});
+  var nf={};Object.keys(belumF).forEach(function(f){nf[f]=kata(nama[f]||f)});
+  var kb=Object.keys(belumB),kf=Object.keys(belumF),ganti={};
+  kb.forEach(function(b){
+   var cf=kf.filter(function(f){return mirip(nb[b],nf[f])});
+   if(cf.length!==1)return;
+   var f=cf[0],cb=kb.filter(function(x){return mirip(nb[x],nf[f])});
+   if(cb.length!==1)return;
+   ganti[b]=f;
+  });
+  KATALOG.forEach(function(x){var f=ganti[kunci(x.n)];if(f){x.f=fotos[f];x.n=bagus(nama[f]||x.n);ada=true}});
+  if(ada&&view==="cat")render();
+ }).catch(function(){});
+}
+var MODE=document.getElementById("mode");
+function setMode(m){
+ mode=m;info.ket="";fotos=[];view="cat";document.body.classList.toggle("m-baik",m==="baik");
+ [].forEach.call(MODE.children,function(b){var on=b.dataset.m===m;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ render();scrollTo(0,0);
+}
+MODE.onclick=function(e){var b=e.target.closest("button");if(b&&b.dataset.m!==mode)setMode(b.dataset.m)};
+load();
+</script>
+</body>
+</html>
